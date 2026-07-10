@@ -1,0 +1,23 @@
+name: Spec Lint
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "spec/**"
+  pull_request:
+    paths:
+      - "spec/**"
+
+jobs:
+  lint-openapi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Lint spec/openapi.yaml
+        run: npx --yes @redocly/cli@latest lint spec/openapi.yaml
+      - name: Bundle spec/openapi.yaml (fails on unresolved $ref)
+        run: npx --yes @redocly/cli@latest bundle spec/openapi.yaml -o /tmp/bundled.yaml

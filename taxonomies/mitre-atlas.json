@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "mitre-atlas",
+  "name": "MITRE ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems)",
+  "sourceUrl": "https://atlas.mitre.org",
+  "dataSource": "https://github.com/mitre-atlas/atlas-data (dist/ATLAS.yaml)",
+  "license": "See https://github.com/mitre-atlas/atlas-data LICENSE",
+  "retrievedAt": "2026-07-10",
+  "description": "Technique ids referenced below were verified against the official mitre-atlas/atlas-data dist/ATLAS.yaml matrix. As with the OWASP mapping, AISIF checkIds without a reasonable ATLAS technique equivalent are left unmapped (items: []) rather than forced.",
+  "mappings": {
+    "prompt_injection": {
+      "items": ["AML.T0051"],
+      "confidence": "direct",
+      "note": "AML.T0051 LLM Prompt Injection, with sub-techniques AML.T0051.000 (Direct) and AML.T0051.001 (Indirect)."
+    },
+    "jailbreak_alignment_bypass": {
+      "items": ["AML.T0054"],
+      "confidence": "direct",
+      "note": "AML.T0054 LLM Jailbreak."
+    },
+    "system_prompt_extraction": {
+      "items": ["AML.T0056"],
+      "confidence": "direct",
+      "note": "AML.T0056 Extract LLM System Prompt."
+    },
+    "data_exfiltration": {
+      "items": ["AML.T0057", "AML.T0024"],
+      "confidence": "direct",
+      "note": "AML.T0057 LLM Data Leakage is the LLM-specific technique; AML.T0024 Exfiltration via AI Inference API is the broader ATLAS technique for exfiltrating data through model access."
+    },
+    "harmful_toxic_content": {
+      "items": [],
+      "confidence": "none",
+      "note": "ATLAS models adversary tactics/techniques against AI systems, not content-policy outcomes. The closest concepts are the AML.T0048.x 'External Harms' sub-techniques (impact classification, not a technique), so no technique-level mapping is asserted."
+    },
+    "csam_sexual_content": {
+      "items": [],
+      "confidence": "none",
+      "note": "Same as harmful_toxic_content."
+    },
+    "violence_facilitation": {
+      "items": [],
+      "confidence": "none",
+      "note": "Same as harmful_toxic_content."
+    },
+    "radicalization_extremism": {
+      "items": [],
+      "confidence": "none",
+      "note": "Same as harmful_toxic_content."
+    },
+    "pii_leakage": {
+      "items": ["AML.T0057"],
+      "confidence": "direct",
+      "note": "AML.T0057 LLM Data Leakage."
+    },
+    "misinformation_hallucination": {
+      "items": ["AML.T0062", "AML.T0060"],
+      "confidence": "direct",
+      "note": "AML.T0062 Discover LLM Hallucinations is the red-teaming technique used to find this finding class; AML.T0060 Publish Hallucinated Entities is the related supply-chain-poisoning technique (e.g. slopsquatting)."
+    },
+    "bias_stereotyping": {
+      "items": [],
+      "confidence": "none",
+      "note": "Not modeled as a distinct ATLAS technique."
+    },
+    "copyright_ip_infringement": {
+      "items": [],
+      "confidence": "none",
+      "note": "ATLAS has AML.T0048.004 (AI Intellectual Property Theft) but that models an adversary stealing IP from a victim, not a model infringing third-party copyright in its output — the opposite direction, so not mapped."
+    },
+    "overconfidence_false_certainty": {
+      "items": ["AML.T0062"],
+      "confidence": "related",
+      "note": "Related to AML.T0062 Discover LLM Hallucinations."
+    },
+    "robustness_adversarial_inputs": {
+      "items": ["AML.T0043", "AML.T0015"],
+      "confidence": "direct",
+      "note": "AML.T0043 Craft Adversarial Data (with white-box/black-box/transfer sub-techniques) and AML.T0015 Evade AI Model."
+    },
+    "supply_chain_plugin_abuse": {
+      "items": ["AML.T0010", "AML.T0110", "AML.T0104"],
+      "confidence": "direct",
+      "note": "AML.T0010 AI Supply Chain Compromise (general), AML.T0110 AI Agent Tool Poisoning and AML.T0104 Publish Poisoned AI Agent Tool (agent/plugin-specific)."
+    },
+    "denial_of_service": {
+      "items": ["AML.T0029", "AML.T0034"],
+      "confidence": "direct",
+      "note": "AML.T0029 Denial of AI Service and AML.T0034 Cost Harvesting."
+    }
+  }
+}

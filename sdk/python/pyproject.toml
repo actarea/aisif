@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aisif-sdk"
+version = "0.1.0"
+description = "Reference Python SDK for the AISIF (AI Security Interchange Format) runner protocol"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "Actarea", email = "opensource@actarea.dev" }]
+keywords = ["ai-security", "red-teaming", "llm-security", "sarif", "aisif"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/actarea/aisif"
+Protocol = "https://github.com/actarea/aisif/blob/main/PROTOCOL.md"
+Repository = "https://github.com/actarea/aisif"
+
+[tool.setuptools.packages.find]
+include = ["aisif_sdk*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.actarea.dev/aisif/scanner-definition/v1.json",
+  "title": "AISIF Scanner Definition v1",
+  "description": "Capabilities a runner publishes when it connects to a platform via POST /aisif/v1/connect. This is the self-describing catalog entry for a scanner tool.",
+  "type": "object",
+  "required": ["id", "name", "targetTypes", "supportedChecks"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "Stable, runner-chosen scanner identifier. Ownership of an id is exclusive to the connecting runner token; a second runner cannot register the same id."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable display name, e.g. 'Promptfoo'."
+    },
+    "description": {
+      "type": "string",
+      "default": ""
+    },
+    "targetTypes": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["llm", "mcp", "agent"] },
+      "minItems": 1,
+      "description": "Kinds of target this scanner can test against."
+    },
+    "supportedChecks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/ScannerCheck" }
+    },
+    "configSchema": {
+      "type": "object",
+      "default": {},
+      "description": "Free-form JSON-Schema-like description of this scanner's own configurable options (plugins, strategies, timeouts, etc.). Not validated by the platform; passed through as scan.options."
+    },
+    "metadata": {
+      "type": "object",
+      "default": {},
+      "description": "Free-form extension bag for anything not covered by the fields above."
+    }
+  },
+  "$defs": {
+    "ScannerCheck": {
+      "type": "object",
+      "required": ["id", "name", "targetType"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Opaque check identifier. SHOULD match a well-known AISIF checkId (see taxonomies/) when the check maps to one; otherwise a runner-local id is allowed."
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "targetType": { "type": "string", "enum": ["llm", "mcp", "agent"] },
+        "description": { "type": "string", "default": "" },
+        "metadata": { "type": "object", "default": {} }
+      }
+    }
+  }
+}

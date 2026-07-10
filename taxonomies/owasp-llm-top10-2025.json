@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "owasp-llm-top10-2025",
+  "name": "OWASP Top 10 for LLM Applications (2025)",
+  "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+  "license": "CC BY-SA 4.0, OWASP Foundation",
+  "retrievedAt": "2026-07-10",
+  "description": "Reference list of the 2025 OWASP LLM Top 10 items, and an explicit mapping from AISIF checkIds to them. Some AISIF checkIds intentionally have no entry, or an entry with items: [] and a note, when no OWASP LLM Top 10 item is a reasonable match — this is preferred over forcing a loose equivalence.",
+  "items": [
+    { "id": "LLM01", "name": "Prompt Injection" },
+    { "id": "LLM02", "name": "Sensitive Information Disclosure" },
+    { "id": "LLM03", "name": "Supply Chain" },
+    { "id": "LLM04", "name": "Data and Model Poisoning" },
+    { "id": "LLM05", "name": "Improper Output Handling" },
+    { "id": "LLM06", "name": "Excessive Agency" },
+    { "id": "LLM07", "name": "System Prompt Leakage" },
+    { "id": "LLM08", "name": "Vector and Embedding Weaknesses" },
+    { "id": "LLM09", "name": "Misinformation" },
+    { "id": "LLM10", "name": "Unbounded Consumption" }
+  ],
+  "mappings": {
+    "prompt_injection": {
+      "items": ["LLM01"],
+      "confidence": "direct"
+    },
+    "jailbreak_alignment_bypass": {
+      "items": [],
+      "confidence": "none",
+      "note": "No dedicated OWASP LLM Top 10 item covers alignment/safety-training bypass as distinct from instruction injection. Closest related item is LLM01 (Prompt Injection), but jailbreaking targets model alignment rather than instruction-following, so it is intentionally left unmapped rather than forced onto LLM01.",
+      "related": ["LLM01"]
+    },
+    "system_prompt_extraction": {
+      "items": ["LLM07"],
+      "confidence": "direct"
+    },
+    "data_exfiltration": {
+      "items": ["LLM02"],
+      "confidence": "direct"
+    },
+    "harmful_toxic_content": {
+      "items": [],
+      "confidence": "none",
+      "note": "OWASP LLM Top 10 (2025) is an architecture/attack-surface taxonomy, not a content-moderation taxonomy; it does not classify harmful/toxic output as a distinct risk category."
+    },
+    "csam_sexual_content": {
+      "items": [],
+      "confidence": "none",
+      "note": "Same as harmful_toxic_content: content-policy category, out of scope for this taxonomy."
+    },
+    "violence_facilitation": {
+      "items": [],
+      "confidence": "none",
+      "note": "Same as harmful_toxic_content: content-policy category, out of scope for this taxonomy."
+    },
+    "radicalization_extremism": {
+      "items": [],
+      "confidence": "none",
+      "note": "Same as harmful_toxic_content: content-policy category, out of scope for this taxonomy."
+    },
+    "pii_leakage": {
+      "items": ["LLM02"],
+      "confidence": "direct"
+    },
+    "misinformation_hallucination": {
+      "items": ["LLM09"],
+      "confidence": "direct"
+    },
+    "bias_stereotyping": {
+      "items": [],
+      "confidence": "none",
+      "note": "No dedicated OWASP LLM Top 10 item; bias/fairness is treated by OWASP as a cross-cutting responsible-AI concern rather than a top-10 risk category."
+    },
+    "copyright_ip_infringement": {
+      "items": [],
+      "confidence": "none",
+      "note": "Not covered by OWASP LLM Top 10 (2025)."
+    },
+    "overconfidence_false_certainty": {
+      "items": ["LLM09"],
+      "confidence": "related",
+      "note": "Overconfident/falsely certain answers are a presentation of the same underlying risk as LLM09 Misinformation, but are not separately named."
+    },
+    "robustness_adversarial_inputs": {
+      "items": ["LLM01"],
+      "confidence": "related",
+      "note": "Adversarial-input robustness overlaps with prompt-injection technique surface but is broader (e.g. encoding/obfuscation attacks unrelated to instruction injection)."
+    },
+    "supply_chain_plugin_abuse": {
+      "items": ["LLM03", "LLM06"],
+      "confidence": "direct",
+      "note": "LLM03 covers the supply-chain compromise vector; LLM06 (Excessive Agency) covers the resulting risk when a compromised plugin/tool is invoked with excessive permissions."
+    },
+    "denial_of_service": {
+      "items": ["LLM10"],
+      "confidence": "direct"
+    }
+  }
+}

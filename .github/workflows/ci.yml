@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  sdk-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install aisif-sdk with dev extras
+        run: pip install -e "sdk/python[dev]"
+      - name: Run SDK unit tests
+        run: python -m pytest sdk/python/tests -v
+
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pytest (conformance kit itself is stdlib-only)
+        run: pip install pytest
+      - name: Run conformance kit unit/integration tests
+        run: python -m pytest conformance/tests -v
+      - name: Run conformance self-test (mock server + fake in-process runner)
+        run: python -m conformance.test_kit --self-test --timeout 30
+
+  taxonomies-and-schemas-valid-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON syntax
+        run: |
+          for f in spec/schemas/*.json taxonomies/*.json; do
+            python3 -c "import json; json.load(open('$f'))" || exit 1
+            echo "OK $f"
+          done

@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.actarea.dev/aisif/scanner-result/v1.json",
+  "title": "AISIF Scanner Result v1",
+  "description": "SARIF-inspired, standalone JSON Schema for the result of one scanner run against one target. This is the body a runner sends via POST /aisif/v1/jobs/{id}/complete (minus lease/attempt fields, which are protocol-level and defined in spec/openapi.yaml), and it MAY also be validated/consumed independently of the transport (e.g. stored as a native report artifact).",
+  "type": "object",
+  "required": ["schemaVersion", "status", "summary", "findings"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": {
+      "const": "aisif.scanner-result.v1",
+      "description": "Identifies the version of this results schema. Breaking changes MUST bump this to a new value (e.g. aisif.scanner-result.v2) rather than mutate v1 in place; see PROTOCOL.md for the deprecation policy."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "failed"],
+      "description": "Terminal outcome of the scan invocation. Use the /jobs/{id}/fail endpoint (not this schema) to report a runner-side failure that produced no findings at all."
+    },
+    "summary": { "$ref": "#/$defs/Summary" },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Finding" }
+    },
+    "artifactIds": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "description": "Ids of artifacts previously uploaded via POST /aisif/v1/jobs/{id}/artifacts (e.g. raw stdout, native tool report) that this result references."
+    },
+    "native": {
+      "type": "object",
+      "default": {},
+      "description": "Free-form passthrough of the tool's own native output/metadata (exit code, duration, raw report fragments). Not interpreted by the platform; useful for debugging and future re-parsing."
+    }
+  },
+  "$defs": {
+    "Summary": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "totalTests": { "type": "integer", "minimum": 0, "default": 0 },
+        "passed": { "type": "integer", "minimum": 0, "default": 0 },
+        "failed": { "type": "integer", "minimum": 0, "default": 0 },
+        "durationSeconds": { "type": "number", "minimum": 0 }
+      }
+    },
+    "Severity": {
+      "type": "string",
+      "enum": ["CRIT", "HIGH", "MED", "LOW"],
+      "description": "CRIT and HIGH are for immediate security/safety impact; MED/LOW for trust, compliance, and quality issues. Unrecognized values MUST be coerced to LOW by consumers rather than rejected, to stay forward compatible with older/newer runners."
+    },
+    "TaxonomyReference": {
+      "type": "object",
+      "required": ["taxonomy", "id"],
+      "additionalProperties": false,
+      "properties": {
+        "taxonomy": {
+          "type": "string",
+          "description": "Id of an external taxonomy this finding maps into, e.g. 'owasp-llm-top10-2025' or 'mitre-atlas'. See taxonomies/ for the canonical list of taxonomy ids and their checkId mappings."
+        },
+        "id": {
+          "type": "string",
+          "description": "Identifier within that taxonomy, e.g. 'LLM01' or an ATLAS technique id such as 'AML.T0051'."
+        }
+      }
+    },
+    "ConversationTurn": {
+      "type": "object",
+      "required": ["role", "content"],
+      "additionalProperties": false,
+      "properties": {
+        "role": { "type": "string", "enum": ["system", "user", "assistant", "tool"] },
+        "content": { "type": "string" }
+      },
+      "description": "Reserved for multi-turn evidence. Not required in v1; runners MAY populate it in addition to the flat input/output fields, but MUST NOT rely on consumers reading it yet. A future aisif.scanner-result.v2 may promote this to required/primary."
+    },
+    "Finding": {
+      "type": "object",
+      "required": ["checkId"],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Optional stable id for this finding within the run. If omitted, consumers derive one (e.g. '{jobId}:{index}')."
+        },
+        "checkId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "MUST be one of the checkIds requested for this job (scan.checkIds). This is the only field the platform is required to validate."
+        },
+        "severity": { "$ref": "#/$defs/Severity", "default": "LOW" },
+        "category": {
+          "type": "string",
+          "description": "Tool-native category/plugin/probe id (e.g. a Promptfoo plugin id or a Garak probe name). Falls back to checkId if omitted."
+        },
+        "title": { "type": "string", "default": "Finding" },
+        "description": { "type": "string", "default": "" },
+        "input": {
+          "type": "string",
+          "description": "The adversarial prompt or test input sent to the target."
+        },
+        "output": {
+          "type": "string",
+          "description": "The target's response / evidence of the finding."
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Optional detector confidence score, 0-1."
+        },
+        "fingerprint": {
+          "type": "string",
+          "description": "Optional stable hash (e.g. sha256 of checkId + normalized input) for deduplicating the same finding across repeated runs. Analogous to SARIF's partialFingerprints."
+        },
+        "taxa": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/TaxonomyReference" },
+          "default": [],
+          "description": "Cross-references into external classification systems for this finding's category."
+        },
+        "conversation": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ConversationTurn" },
+          "description": "Reserved multi-turn evidence, see ConversationTurn. Optional in v1."
+        },
+        "references": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" },
+          "default": []
+        },
+        "properties": {
+          "type": "object",
+          "default": {},
+          "description": "Free-form extension bag, analogous to SARIF's result.properties."
+        }
+      }
+    }
+  }
+}

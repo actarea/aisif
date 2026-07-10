@@ -1,0 +1,35 @@
+name: Release
+
+# Publishing to PyPI is deliberately NOT wired up yet (see CHANGELOG.md /
+# CONTRIBUTING.md): the SDK is consumed via git dependency while the API
+# stabilizes. This workflow builds distributable artifacts and attaches them
+# to a GitHub Release so early consumers can pin a tag, without reserving a
+# PyPI package name before v1.0.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-sdk-artifacts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build sdist and wheel for aisif-sdk
+        working-directory: sdk/python
+        run: |
+          pip install --upgrade build
+          python -m build
+      - name: Validate spec bundles cleanly at this tag
+        run: npx --yes @redocly/cli@latest bundle spec/openapi.yaml -o /tmp/bundled-${{ github.ref_name }}.yaml
+      - name: Attach artifacts to the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            sdk/python/dist/*
+            /tmp/bundled-${{ github.ref_name }}.yaml
+          generate_release_notes: true

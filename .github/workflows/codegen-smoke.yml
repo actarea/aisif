@@ -1,0 +1,26 @@
+name: Codegen Smoke Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "spec/**"
+      - "codegen/**"
+  pull_request:
+    paths:
+      - "spec/**"
+      - "codegen/**"
+
+jobs:
+  codegen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: Run codegen smoke test (Go client + TypeScript types)
+        run: ./codegen/smoke-test/generate.sh
