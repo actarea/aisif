@@ -19,8 +19,11 @@ covers any of the following:
   arbitrary file write on the runner host (e.g. via `run_invocation`'s
   workspace file handling).
 
-Email: **security@actarea.dev** with a description, reproduction steps, and
-affected version/commit. We aim to acknowledge within 5 business days.
+Please use GitHub's private vulnerability reporting: open this repository's
+**Security** tab and click **"Report a vulnerability"** (or go directly to
+the [Security Advisories](../../security/advisories/new) page). Include a
+description, reproduction steps, and the affected version/commit. We aim to
+acknowledge within 5 business days.
 
 ## Out of scope
 

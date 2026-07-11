@@ -19,9 +19,8 @@ It is made of three parts that can be adopted independently:
 
 If you maintain a security scanner, red-teaming tool, or guardrail/detector
 for LLMs, agents, or MCP servers, AISIF lets you plug it into any compatible
-platform (such as [Actarea Arena](https://github.com/actarea/airedteaming))
-without knowing anything about that platform's internals — and without
-opening a single inbound port.
+platform without knowing anything about that platform's internals — and
+without opening a single inbound port.
 
 ## Why pull, not push
 

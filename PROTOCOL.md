@@ -14,8 +14,9 @@ runner to the platform.
 
 ## 1. Roles
 
-- **Platform** — the system orchestrating scans (e.g. Actarea Arena). Hosts
-  the HTTP API described here.
+- **Platform** — the system orchestrating scans (any AI red-teaming/defense
+  scanning system implementing this protocol). Hosts the HTTP API described
+  here.
 - **Runner** — a process that wraps one security tool (a scanner or a
   defense/detection tool) and speaks this protocol. A runner owns exactly one
   **scanner id**.
